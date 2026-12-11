@@ -1,0 +1,8 @@
+- name: clearance-minion
+  category: apps
+  owner: "@cairn-works"
+  collaborators: []
+  status: active
+  created: 2026-12-11
+  version: v0.1.0
+  tags: [openminion, hackathon-5, licenses, compliance, local-llm, python]

@@ -1,0 +1,500 @@
+{
+  "tool": "clearance",
+  "project": "linkcard",
+  "model": "custom-openai-compatible:qwen3.5-2b",
+  "agent_used": true,
+  "overall": "blocked",
+  "counts": {
+    "conditions": 3,
+    "review": 3,
+    "clear": 9,
+    "blocked": 1
+  },
+  "written": true,
+  "summary": "",
+  "seconds": 235.3,
+  "model_calls_total": 9,
+  "turns": [
+    {
+      "kind": "identify",
+      "subject": "prompt_toolkit, python-dateutil, text-unidecode",
+      "started": 1796989135.4252465,
+      "seconds": 75.5,
+      "outcome": "unparseable",
+      "detail": "{\n\"items\": [\n{\"package\": \"prompt_toolkit\", \"spdx\": \"BSD-3-Clause\", \"quote\": \"Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\", \"confidence\": 0.95},\n{\"package\": \"python-dateutil\", \"spdx\": \"Apache-2.0\", \"quo",
+      "agent": "license-reader",
+      "run_id": "6a2b2880e67c4597a4d3ebbbd43e684d",
+      "result_id": "63efd8bf189a4259a718a1f1fb79c528",
+      "session_id": "78faf375d3c041a5b1ebbdf603f36bec",
+      "thread_id": "78faf375d3c041a5b1ebbdf603f36bec:44004589bbb04e2995eed03b952b0872",
+      "llm_calls": 2,
+      "tool_calls": 0,
+      "input_tokens": 4765,
+      "output_tokens": 548,
+      "calls_by_purpose": {
+        "entry": 1,
+        "freshness_classify": 1
+      },
+      "provider": "openai",
+      "model": "brain-orchestrator",
+      "brain_status": "done",
+      "error_code": null,
+      "model_calls": [
+        {
+          "n": 1,
+          "at": 1796989135.792,
+          "purpose": "chat",
+          "prompt_tokens": 3277,
+          "completion_tokens": 206,
+          "seconds": 39.24,
+          "status": 200,
+          "fixes": []
+        },
+        {
+          "n": 2,
+          "at": 1796989175.064,
+          "purpose": "FreshnessContract",
+          "prompt_tokens": 1488,
+          "completion_tokens": 342,
+          "seconds": 35.73,
+          "status": 200,
+          "fixes": [
+            "merged-2-system",
+            "named-tool-choice-to-required"
+          ]
+        },
+        {
+          "n": 3,
+          "at": 1796989211.255,
+          "purpose": "chat",
+          "prompt_tokens": 2190,
+          "completion_tokens": 198,
+          "seconds": 31.4,
+          "status": 200,
+          "fixes": []
+        }
+      ]
+    },
+    {
+      "kind": "advise",
+      "subject": "prompt_toolkit, python-dateutil, text-unidecode, Unidecode",
+      "started": 1796989210.9400291,
+      "seconds": 40.8,
+      "outcome": "answered",
+      "detail": "prompt_toolkit=keep-with-notice; python-dateutil=keep-with-notice; text-unidecode=keep-with-notice; Unidecode=replace",
+      "agent": "advisor",
+      "run_id": "3985b79143b14fb9ac107b1b6c1aeacd",
+      "result_id": "cb0694f87c464801979cddf76640069d",
+      "session_id": "ec3d158d32c7474987e08ed8a358fc7d",
+      "thread_id": "ec3d158d32c7474987e08ed8a358fc7d:3b27447d9c8c41c0a46af453e0b2a842",
+      "llm_calls": 2,
+      "tool_calls": 0,
+      "input_tokens": 3141,
+      "output_tokens": 379,
+      "calls_by_purpose": {
+        "entry": 1,
+        "freshness_classify": 1
+      },
+      "provider": "openai",
+      "model": "brain-orchestrator",
+      "brain_status": "done",
+      "error_code": null,
+      "model_calls": [
+        {
+          "n": 3,
+          "at": 1796989211.255,
+          "purpose": "chat",
+          "prompt_tokens": 2190,
+          "completion_tokens": 198,
+          "seconds": 31.4,
+          "status": 200,
+          "fixes": []
+        },
+        {
+          "n": 4,
+          "at": 1796989242.68,
+          "purpose": "FreshnessContract",
+          "prompt_tokens": 951,
+          "completion_tokens": 181,
+          "seconds": 9.02,
+          "status": 200,
+          "fixes": [
+            "merged-2-system",
+            "named-tool-choice-to-required"
+          ]
+        },
+        {
+          "n": 5,
+          "at": 1796989251.905,
+          "purpose": "tools:write_disclosure",
+          "prompt_tokens": 2874,
+          "completion_tokens": 30,
+          "seconds": 26.54,
+          "status": 200,
+          "fixes": [
+            "merged-2-system"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "finalize",
+      "subject": "DEPENDENCIES.md",
+      "started": 1796989251.7590616,
+      "seconds": 118.1,
+      "outcome": "runtime-error:act_closure_unverified (file was written before the error)",
+      "detail": "[act] closure judgment unavailable; turn marked unverified and stopped. Inspect the closure judge before retrying; earlier tool side effects may exist.",
+      "agent": "clearance-writer",
+      "run_id": "484b66a878fc48ca9a8e37003ad77b7c",
+      "result_id": "e153c9ebddeb4b5da3565fd4263d88cc",
+      "session_id": "clearance-linkcard",
+      "thread_id": "clearance-linkcard:c1cb8881df2f43dbb790ba094a23f908",
+      "llm_calls": 5,
+      "tool_calls": 1,
+      "input_tokens": 10209,
+      "output_tokens": 792,
+      "calls_by_purpose": {
+        "act": 2,
+        "entry": 1,
+        "freshness_classify": 1,
+        "judge": 1
+      },
+      "provider": "openai",
+      "model": "brain-orchestrator",
+      "brain_status": "error",
+      "error_code": "act_closure_unverified",
+      "model_calls": [
+        {
+          "n": 5,
+          "at": 1796989251.905,
+          "purpose": "tools:write_disclosure",
+          "prompt_tokens": 2874,
+          "completion_tokens": 30,
+          "seconds": 26.54,
+          "status": 200,
+          "fixes": [
+            "merged-2-system"
+          ]
+        },
+        {
+          "n": 6,
+          "at": 1796989278.467,
+          "purpose": "FreshnessContract",
+          "prompt_tokens": 839,
+          "completion_tokens": 299,
+          "seconds": 13.37,
+          "status": 200,
+          "fixes": [
+            "merged-2-system",
+            "named-tool-choice-to-required"
+          ]
+        },
+        {
+          "n": 7,
+          "at": 1796989292.013,
+          "purpose": "tools:write_disclosure",
+          "prompt_tokens": 3031,
+          "completion_tokens": 30,
+          "seconds": 28.8,
+          "status": 200,
+          "fixes": [
+            "merged-2-system"
+          ]
+        },
+        {
+          "n": 8,
+          "at": 1796989320.834,
+          "purpose": "chat",
+          "prompt_tokens": 284,
+          "completion_tokens": 237,
+          "seconds": 11.98,
+          "status": 200,
+          "fixes": []
+        },
+        {
+          "n": 9,
+          "at": 1796989332.881,
+          "purpose": "ClosureJudgment",
+          "prompt_tokens": 3181,
+          "completion_tokens": 196,
+          "seconds": 36.88,
+          "status": 200,
+          "fixes": [
+            "merged-2-system",
+            "named-tool-choice-to-required"
+          ]
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "package": "chardet",
+      "version": "5.2.0",
+      "scope": "runtime",
+      "direct": true,
+      "via": null,
+      "used_in": [
+        "src/linkcard/fetch.py"
+      ],
+      "spdx": "LGPL-2.0-or-later",
+      "basis": "classifier",
+      "family": "weak-copyleft",
+      "verdict": "conditions",
+      "reason": "Use it unmodified as a separate package; keep its license notice; share source for any files of it you change.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "prompt_toolkit",
+      "version": "3.0.52",
+      "scope": "runtime",
+      "direct": true,
+      "via": null,
+      "used_in": [
+        "src/linkcard/cards.py"
+      ],
+      "spdx": "BSD",
+      "basis": "none",
+      "family": "unknown",
+      "verdict": "review",
+      "reason": "License could not be identified with confidence.",
+      "note": "no agent answer (unparseable)",
+      "advice": "legal-review",
+      "advice_reason": "Agent suggested keep-with-notice rejected for a unknown license."
+    },
+    {
+      "package": "python-dateutil",
+      "version": "2.9.0.post0",
+      "scope": "runtime",
+      "direct": true,
+      "via": null,
+      "used_in": [
+        "src/linkcard/cards.py"
+      ],
+      "spdx": null,
+      "basis": "none",
+      "family": "unknown",
+      "verdict": "review",
+      "reason": "License could not be identified with confidence.",
+      "note": "no agent answer (unparseable)",
+      "advice": "legal-review",
+      "advice_reason": "Agent suggested keep-with-notice rejected for a unknown license."
+    },
+    {
+      "package": "requests",
+      "version": "2.32.5",
+      "scope": "runtime",
+      "direct": true,
+      "via": null,
+      "used_in": [
+        "src/linkcard/fetch.py"
+      ],
+      "spdx": "Apache-2.0",
+      "basis": "license-field",
+      "family": "permissive",
+      "verdict": "clear",
+      "reason": "Keep the upstream copyright and license notice.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "tabulate",
+      "version": "0.9.0",
+      "scope": "runtime",
+      "direct": true,
+      "via": null,
+      "used_in": [
+        "src/linkcard/cards.py"
+      ],
+      "spdx": "MIT",
+      "basis": "license-field",
+      "family": "permissive",
+      "verdict": "clear",
+      "reason": "Keep the upstream copyright and license notice.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "text-unidecode",
+      "version": "1.3",
+      "scope": "runtime",
+      "direct": true,
+      "via": null,
+      "used_in": [],
+      "spdx": null,
+      "basis": "none",
+      "family": "unknown",
+      "verdict": "review",
+      "reason": "License could not be identified with confidence.",
+      "note": "no agent answer (unparseable)",
+      "advice": "legal-review",
+      "advice_reason": "Agent suggested keep-with-notice rejected for a unknown license."
+    },
+    {
+      "package": "Unidecode",
+      "version": "1.4.0",
+      "scope": "runtime",
+      "direct": true,
+      "via": null,
+      "used_in": [
+        "src/linkcard/slug.py"
+      ],
+      "spdx": "GPL-2.0-or-later",
+      "basis": "classifier",
+      "family": "strong-copyleft",
+      "verdict": "blocked",
+      "reason": "Strong copyleft at runtime scope conflicts with distributing this project under MIT.",
+      "note": "",
+      "advice": "replace",
+      "advice_reason": "GPL-2.0-or-later is strong-copyleft, so the package must be removed."
+    },
+    {
+      "package": "yamllint",
+      "version": "1.37.1",
+      "scope": "dev",
+      "direct": true,
+      "via": null,
+      "used_in": [],
+      "spdx": "GPL-3.0-or-later",
+      "basis": "license-field",
+      "family": "strong-copyleft",
+      "verdict": "clear",
+      "reason": "Strong copyleft, but only a development tool; it is not shipped.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "certifi",
+      "version": "2026.11.20",
+      "scope": "runtime",
+      "direct": false,
+      "via": "requests",
+      "used_in": [],
+      "spdx": "MPL-2.0",
+      "basis": "license-field",
+      "family": "weak-copyleft",
+      "verdict": "conditions",
+      "reason": "Use it unmodified as a separate package; keep its license notice; share source for any files of it you change.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "charset-normalizer",
+      "version": "3.5.3",
+      "scope": "runtime",
+      "direct": false,
+      "via": "requests",
+      "used_in": [],
+      "spdx": "MIT",
+      "basis": "license-field",
+      "family": "permissive",
+      "verdict": "clear",
+      "reason": "Keep the upstream copyright and license notice.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "idna",
+      "version": "3.22",
+      "scope": "runtime",
+      "direct": false,
+      "via": "requests",
+      "used_in": [],
+      "spdx": "BSD-3-Clause",
+      "basis": "license-expression",
+      "family": "permissive",
+      "verdict": "clear",
+      "reason": "Keep the upstream copyright and license notice.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "pathspec",
+      "version": "1.1.1",
+      "scope": "dev",
+      "direct": false,
+      "via": "yamllint",
+      "used_in": [],
+      "spdx": "MPL-2.0",
+      "basis": "classifier",
+      "family": "weak-copyleft",
+      "verdict": "conditions",
+      "reason": "Use it unmodified as a separate package; keep its license notice; share source for any files of it you change.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "PyYAML",
+      "version": "6.0.4",
+      "scope": "dev",
+      "direct": false,
+      "via": "yamllint",
+      "used_in": [],
+      "spdx": "MIT",
+      "basis": "license-field",
+      "family": "permissive",
+      "verdict": "clear",
+      "reason": "Keep the upstream copyright and license notice.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "six",
+      "version": "1.17.0",
+      "scope": "runtime",
+      "direct": false,
+      "via": "python-dateutil",
+      "used_in": [],
+      "spdx": "MIT",
+      "basis": "license-field",
+      "family": "permissive",
+      "verdict": "clear",
+      "reason": "Keep the upstream copyright and license notice.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "urllib3",
+      "version": "2.8.0",
+      "scope": "runtime",
+      "direct": false,
+      "via": "requests",
+      "used_in": [],
+      "spdx": "MIT",
+      "basis": "license-expression",
+      "family": "permissive",
+      "verdict": "clear",
+      "reason": "Keep the upstream copyright and license notice.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    },
+    {
+      "package": "wcwidth",
+      "version": "0.9.6",
+      "scope": "runtime",
+      "direct": false,
+      "via": "prompt_toolkit",
+      "used_in": [],
+      "spdx": "MIT",
+      "basis": "classifier",
+      "family": "permissive",
+      "verdict": "clear",
+      "reason": "Keep the upstream copyright and license notice.",
+      "note": "",
+      "advice": null,
+      "advice_reason": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.venv/
+**/.venv/
+.clearance/
+**/.clearance/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+docs/demo/frames/
+docs/demo/*.raw.log
+
+# owner-only checklist (local paths and timezone); not part of the public repo
+SUBMIT.md

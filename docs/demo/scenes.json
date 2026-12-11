@@ -1,0 +1,81 @@
+{
+  "title": "Clearance: license clearance agent on OpenMinion 0.1.26",
+  "cwd": "../..",
+  "scenes": [
+    {
+      "caption": "Clearance checks a Python project's dependencies before you publish it under MIT, then writes DEPENDENCIES.md once you approve."
+    },
+    {
+      "caption": "Every frame below is a real run: OpenMinion 0.1.26 driving Qwen3.5-2B on llama.cpp (local CPU, free). Long model waits are cut and labelled."
+    },
+    {
+      "cmd": "cat examples/linkcard/pyproject.toml"
+    },
+    {
+      "pause": 3
+    },
+    {
+      "caption": "Step 1 - metadata only, no model: most licenses are settled from package metadata; the rest go to review."
+    },
+    {
+      "cmd": ".venv/bin/clearance check examples/linkcard --no-agent --no-write"
+    },
+    {
+      "pause": 4
+    },
+    {
+      "caption": "Step 2 - the agent run. A license-reader subagent names each unresolved license and quotes it. Clearance accepts an answer only if the quote is in the text and the text matches that license; a rejected answer gets one retry with the reason."
+    },
+    {
+      "cmd": ".venv/bin/clearance check examples/linkcard",
+      "answers": [
+        [
+          "Allow once\\? \\[y/N\\]",
+          "y"
+        ]
+      ]
+    },
+    {
+      "pause": 4
+    },
+    {
+      "caption": "The disclosure that was written after approval (first 22 lines):"
+    },
+    {
+      "cmd": "sed -n 1,22p examples/linkcard/DEPENDENCIES.md"
+    },
+    {
+      "pause": 5
+    },
+    {
+      "caption": "Step 3 - run again with --no-write: anything already settled is reused from the cache, and this time the operator denies the write."
+    },
+    {
+      "cmd": "rm -f examples/linkcard/DEPENDENCIES.md && .venv/bin/clearance check examples/linkcard --no-write && ls examples/linkcard"
+    },
+    {
+      "pause": 4
+    },
+    {
+      "caption": "Building-block findings: OpenMinion behaviours found while building this, each reproduced offline by one script."
+    },
+    {
+      "cmd": ".venv/bin/python scripts/repro_findings.py"
+    },
+    {
+      "pause": 4
+    },
+    {
+      "caption": "Tests: unit tests plus end-to-end runs through the real OpenMinion runtime against a scripted model server."
+    },
+    {
+      "cmd": ".venv/bin/python -m pytest -q -p no:cacheprovider"
+    },
+    {
+      "pause": 2
+    },
+    {
+      "caption": "Code, receipts and write-ups: README.md, BUILDING_BLOCKS_TESTED.md, WHAT_WE_LEARNED.md. MIT licensed."
+    }
+  ]
+}
