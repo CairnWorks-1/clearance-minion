@@ -1,7 +1,10 @@
 # Issue drafts for OpenMinion (not filed)
 
 These are ready-to-file drafts for the findings that had no matching issue
-when we searched `openminion/openminion` on 2026-12-11. They follow the format
+when we searched `openminion/openminion` on 2026-12-11. We searched again on
+2026-12-12 (all 343 issues and 758 pull requests, open and closed, titles and
+bodies) and still found no duplicate for any draft below. 0.1.26 was still
+the latest release, and the quoted source lines were unchanged on `main`. They follow the format
 the hackathon asks for: version and environment, repro, expected and actual,
 impact, and logs.
 
@@ -14,7 +17,8 @@ keys or account names to the logs.
 - Model: llama.cpp b13171 serving Qwen3.5-2B Q4_K_M with `--jinja`, or the
   scripted server from this repo.
 - Repro script: `scripts/repro_findings.py` in the Clearance repo, which runs
-  offline in about 1 minute.
+  offline in about 1 minute. `--only <id>` runs one check (about 10 s), for
+  example `--only F4`.
 
 ## 1. An invalid `memory_use_refs` entry voids a valid closure verdict
 
@@ -48,8 +52,11 @@ correct, but the turn failed. The schema offers the field even when there are
 no memory records to cite.
 
 **Impact.** For small or local models this is the most common way a correct
-turn fails. It is the same class as #925 and #996 (an invalid optional field
-voids a valid verdict).
+turn fails. It is the same class as #925 (an invalid optional field voids a
+valid verdict). The open fix for #925, PR #996, deliberately keeps
+`memory_use_refs` validation strict, and failing closed on a judge error is
+intended (PR #906). So the schema-side fix below is the one that keeps
+fail-closed intact.
 
 **Suggested fix.**
 - Leave `memory_use_refs` out of the judge schema when the turn retrieved no
@@ -170,7 +177,7 @@ enabled_tools: agent.get, agent.list, browser, ..., exec.run, ..., git.commit, .
 **Problems found with llama.cpp and Qwen3.5 (`--jinja`).**
 - Requests carry up to 2 `system` messages. The Qwen3.5 template returns HTTP
   500 "System message must be at the beginning". (The Gemini variant was
-  #347.)
+  #347; PR #351 merges system messages for Gemini only.)
 - A named `tool_choice` for `submit_output` is treated like `auto`, so small
   models answer in prose and internal structured calls fail. `"required"` is
   grammar-enforced.

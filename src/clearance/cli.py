@@ -1,4 +1,4 @@
-"""Command line entry point: ``clearance check`` and ``clearance doctor``."""
+"""Command line entry point: ``clearance check``, ``clearance doctor`` and ``clearance replay``."""
 
 from __future__ import annotations
 
@@ -56,7 +56,12 @@ def make_approval(mode: str, preview: dict[str, str]):
 
     def decide(tool_name: str, tool_args: dict[str, Any], approval_id: str) -> bool:
         print()
-        print("  +-- OpenMinion asks for approval " + "-" * 30)
+        # "local" (--no-agent) and "direct" (the writer never called its tool,
+        # F2) are Clearance's own prompts, not an OpenMinion approval.
+        if approval_id in {"local", "direct"}:
+            print("  +-- Clearance asks before writing (no OpenMinion approval) " + "-" * 4)
+        else:
+            print("  +-- OpenMinion asks for approval " + "-" * 30)
         print(f"  | tool: {tool_name}({json.dumps(tool_args)})")
         print(f"  | approval id: {approval_id}")
         if tool_name == "write_disclosure":
@@ -183,6 +188,45 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     return 0 if ok else 2
 
 
+def cmd_replay(args: argparse.Namespace) -> int:
+    """Print a recorded run from its receipt. No model is called and nothing is written."""
+    path = Path(args.receipt)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"cannot read receipt {path.name}: {exc}")
+        return 2
+    print(f"replaying recorded receipt {path.name} (no model is called; nothing is written)")
+    model = data.get("model") or "none (metadata only)"
+    total = data.get("model_calls_total")
+    print(f"project {data.get('project')}, model {model}, {data.get('seconds', '?')} s"
+          + (f", {total} model calls" if total is not None else ""))
+    for i, t in enumerate(data.get("turns") or [], 1):
+        calls = t.get("model_calls") or []
+        print(f"\nturn {i}: {t.get('kind')} ({t.get('agent', '?')}) {t.get('seconds', 0):.1f}s, "
+              f"{len(calls) or t.get('llm_calls', '?')} model calls, brain_status={t.get('brain_status')}"
+              + (f", error_code={t['error_code']}" if t.get("error_code") else ""))
+        print(f"  subject: {t.get('subject')}")
+        print(f"  outcome: {t.get('outcome')}")
+        if t.get("detail"):
+            print(f"  detail:  {str(t['detail'])[:args.width]}")
+        if t.get("approval_requested") is not None:
+            print(f"  approval requested: {t['approval_requested']}")
+        for c in calls:
+            fixes = ", ".join(c.get("fixes") or []) or "-"
+            print(f"    call {c.get('n')}: {c.get('purpose')} {c.get('seconds', 0):.1f}s "
+                  f"{c.get('prompt_tokens')}->{c.get('completion_tokens')} tokens, shim fixes: {fixes}")
+    counts = data.get("counts") or {}
+    print(f"\nverdict: {data.get('overall')} ({', '.join(f'{v} {n}' for v, n in sorted(counts.items()))})")
+    for r in data.get("rows") or []:
+        if r.get("verdict") in {"review", "blocked"}:
+            advice = f"; advice: {r['advice']}" if r.get("advice") else ""
+            print(f"  {r.get('verdict'):8} {r.get('package')} {r.get('version')} ({r.get('scope')}, "
+                  f"{r.get('spdx') or 'unknown'}): {str(r.get('reason'))[:args.width]}{advice}")
+    print(f"DEPENDENCIES.md written in that run: {data.get('written')}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="clearance", description="Dependency license clearance agent (OpenMinion).")
     parser.add_argument("--version", action="version", version=f"clearance {__version__}")
@@ -214,13 +258,18 @@ def build_parser() -> argparse.ArgumentParser:
     doctor = sub.add_parser("doctor", help="check the model endpoint and write the private OpenMinion config")
     model_opts(doctor)
     doctor.set_defaults(func=cmd_doctor)
+
+    replay = sub.add_parser("replay", help="print a recorded run from its receipt JSON (no model needed)")
+    replay.add_argument("receipt", help="receipt JSON, for example receipts/demo/linkcard-agent-approved.json")
+    replay.add_argument("--width", type=int, default=160, help="truncate long fields to this many characters")
+    replay.set_defaults(func=cmd_replay)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    args.base_url_set = args.base_url is not None
-    if args.base_url is None:
+    args.base_url_set = getattr(args, "base_url", None) is not None
+    if getattr(args, "base_url", None) is None:
         args.base_url = DEFAULT_BASE_URL
     return args.func(args)
 

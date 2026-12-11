@@ -45,8 +45,11 @@ work with OpenMinion and logs what it changed.
 ### Building Blocks Tested (summary)
 
 There are 16 findings, in `BUILDING_BLOCKS_TESTED.md`.
-- 10 had no matching upstream issue when we searched on 2026-12-11.
-- 14 reproduce offline with `scripts/repro_findings.py`, in about 1 minute.
+- 10 had no matching upstream issue when we searched on 2026-12-11 and
+  again on 2026-12-12.
+- 15 offline checks in `scripts/repro_findings.py` (about 1 minute, or
+  `--only F4` for one) cover 15 of the 16. F8's check covers only the
+  OpenMinion half; F14 needs a real model, and its evidence is a receipt.
 
 Highlights:
 
@@ -87,7 +90,8 @@ Details are in `WHAT_WE_LEARNED.md`.
 - [x] Building Blocks Tested note (`BUILDING_BLOCKS_TESTED.md`)
 - [x] What We Learned note (`WHAT_WE_LEARNED.md`)
 - [x] `README.md`, `STATUS.md`, `RELEASE.md`, `PROJECTS.yml`, MIT `LICENSE.md`
-- [x] 58 tests: unit tests plus end-to-end runs through the real OpenMinion runtime against a scripted model server
+- [x] 74 tests: unit tests, CLI replay tests and end-to-end runs through the real OpenMinion runtime against a scripted model server
+- [x] No-model first run: `clearance replay receipts/demo/linkcard-agent-approved.json` re-prints the recorded agent run
 
 **AI-assisted development:** this project was built by an AI coding agent
 for the Cairn Works studio, as the hackathon rules allow. All demo output and

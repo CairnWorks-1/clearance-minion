@@ -14,9 +14,11 @@
   cache.
 - Tested end to end with Qwen3.5-2B on llama.cpp (CPU). Receipts from real
   runs are in `receipts/`.
-- 58 tests, including end-to-end runs through the real OpenMinion runtime
+- 74 tests, including end-to-end runs through the real OpenMinion runtime
   against a scripted model server.
-- `scripts/repro_findings.py` reproduces 14 OpenMinion findings offline.
+- `scripts/repro_findings.py` runs 15 offline checks covering 15 of the 16
+  OpenMinion findings (`--only F4` runs one).
+- `clearance replay <receipt>` re-prints a recorded run without a model.
 
 ## Next steps
 

@@ -35,7 +35,11 @@ on a half-right answer.
   key, no account). Any OpenAI-compatible endpoint works.
 - **Version:** 0.1.0, MIT license, built against `openminion==0.1.26`.
 - **Video:** `docs/demo/clearance-demo.mp4`, a real recorded run with no
-  narration.
+  narration. One correction: in its first, metadata-only scene the write
+  prompt is headed "OpenMinion asks for approval", but that run used no agent
+  (approval id `local`), so the prompt was Clearance's own. The CLI now labels
+  that case "Clearance asks before writing". The agent run later in the video
+  is a real OpenMinion approval.
 
 ## Contents
 
@@ -125,6 +129,41 @@ Clearance:
 
 ## Quick start
 
+### First run in a few minutes, no model needed
+
+This path needs Python 3.11 and network access for the installs, but no
+model, GPU or API key.
+
+```bash
+git clone https://github.com/CairnWorks-1/clearance-minion && cd clearance-minion
+python3.11 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+
+# 1. Re-print the recorded agent run from its receipt (no model is called)
+.venv/bin/clearance replay receipts/demo/linkcard-agent-approved.json
+
+# 2. Reproduce one OpenMinion finding against the scripted server (about 10 s)
+.venv/bin/python scripts/repro_findings.py --only F4
+
+# 3. Run Clearance itself, metadata only, on the example project
+python3.11 -m venv examples/linkcard/.venv
+examples/linkcard/.venv/bin/pip install requests==2.32.5 chardet==5.2.0 Unidecode==1.4.0 \
+  python-dateutil==2.9.0.post0 tabulate==0.9.0 prompt_toolkit==3.0.52 text-unidecode==1.3 yamllint==1.37.1
+.venv/bin/clearance check examples/linkcard --no-agent --no-write
+```
+
+What to expect:
+1. `replay` prints the four agent turns of the recorded demo: prompt_toolkit
+   rejected as MIT, then verified as BSD-3-Clause on the retry, and the writer
+   turn with its 5 model calls and `error_code=act_closure_unverified` (F3).
+2. `--only F4` ends with `1/1 findings reproduced`.
+3. `check --no-agent` ends with
+   `verdict: blocked (blocked 1, clear 9, conditions 3, review 3)`. The three
+   packages in review are the ones the agent would read. Unidecode is GPL at
+   runtime, so the verdict is blocked.
+
+`replay` only re-displays a receipt from a real run; it is not a simulation
+of the agent. To see the agent itself, use one of the paths below.
+
 ### One command
 
 ```bash
@@ -160,6 +199,9 @@ Useful flags for `clearance check`:
 | `--receipts DIR` | write the run receipt to `DIR` |
 | `--no-shim` | talk to the endpoint directly (reproduces findings F7 and F8) |
 | `--json` | print the verdict counts as JSON |
+
+`clearance replay RECEIPT` prints any receipt in `receipts/` (turns, model
+calls, shim fixes and the packages that need attention) without a model.
 
 ### Other models
 
@@ -282,8 +324,9 @@ reason = "Artistic-1.0 reviewed by maintainer; used unmodified"
 ## Tests and reproducing the findings
 
 ```bash
-.venv/bin/python -m pytest -q            # 58 tests, about 50 s, no network, no model
-.venv/bin/python scripts/repro_findings.py   # 14 OpenMinion behaviours, about 1 min, offline
+.venv/bin/python -m pytest -q                         # 74 tests, about 1 min, no network, no model
+.venv/bin/python scripts/repro_findings.py            # 15 OpenMinion checks, about 1 min, offline
+.venv/bin/python scripts/repro_findings.py --only F4  # a single finding, about 10 s
 ```
 
 The suite has two layers:
@@ -299,9 +342,11 @@ The suite has two layers:
   tool, and a model that calls the write tool twice.
 
 `scripts/repro_findings.py` uses the same scripted server to reproduce
-findings F1–F7, F9–F13, F15 and F16 deterministically, without printing host
-paths. F8 and F14 need a real llama.cpp server; their evidence is in the
-receipts.
+findings F1–F13, F15 and F16 deterministically, without printing host paths.
+Each check prints `expected:` and `observed:`, and a full run ends with
+`15/15 findings reproduced`. For F8 the script shows only OpenMinion's half
+(the named `tool_choice`); llama.cpp ignoring it needs a real server. F14
+needs a real model; its evidence is in the receipts.
 
 ## Limitations
 

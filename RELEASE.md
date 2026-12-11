@@ -28,4 +28,8 @@ First release, for Cortensor Hackathon #5.
 - `clearance doctor`, `scripts/local-model.sh` (free local model) and
   `scripts/demo.sh` (one command).
 - `scripts/repro_findings.py`: offline reproduction of the OpenMinion findings
-  in BUILDING_BLOCKS_TESTED.md.
+  in BUILDING_BLOCKS_TESTED.md; `--only F4` runs a single check.
+- `clearance replay <receipt>`: re-prints a recorded run (turns, model calls,
+  shim fixes, packages needing attention) without a model.
+- The write prompt says "Clearance asks before writing" when no OpenMinion
+  approval is involved (`--no-agent`, or the writer never called its tool).
