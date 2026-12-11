@@ -2,7 +2,7 @@
 
 **Links**
 
-- **Public repo:** https://github.com/GH_USER/clearance-minion
+- **Public repo:** https://github.com/CairnWorks-1/clearance-minion
 - **Demo video:** VIDEO_URL. A real run, 1–5 minutes, with captions and no
   narration. Model waits are cut and labelled.
 - **DoraHacks BUIDL:** BUIDL_URL
